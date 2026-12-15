@@ -53,7 +53,11 @@ input,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px soli
 .ft{flex-wrap:wrap}.ft .btn{flex:1}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;display:none;z-index:40}
 h4{margin:10px 0 6px}
-</style></head><body>
+</style>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script async src="qt.js"></script>
+<script async src="qt-template.js"></script>
+</head><body>
 <div class="wrap">
 <h1>📦 OPS Tracker <span style="display:flex;gap:6px"><button class="btn" id="bImp">Nhập Excel</button><button class="btn" id="bBak">Sao lưu</button></span></h1>
 <div class="mu" id="sy" style="margin:-4px 0 8px"></div><div class="kpis" id="kpis"></div>
@@ -70,6 +74,17 @@ h4{margin:10px 0 6px}
 <textarea id="ta" rows="10"></textarea></div>
 <div class="ft"><button class="btn" id="cpJ">Sao chép JSON</button><button class="btn" id="cpC">Sao chép CSV</button><button class="btn" id="cpR">Báo cáo (dán vào Excel)</button><button class="btn p" id="rst">Khôi phục</button><button class="btn" id="bkX">Đóng</button></div></div></div>
 <div class="ov" id="pay"><div class="sh"><div class="mb"><h4>Gom lô theo đợt thanh toán</h4><div class=f><label>Tên đợt</label><input id="bn" placeholder="vd 12-A"></div><div id="pl"></div><div class="calc" id="pt"></div></div><div class="ft"><button class="btn" id="pAs">Gán vào đợt</button><button class="btn" id="pCp">Sao chép bảng đợt</button><button class="btn" id="pX">Đóng</button></div></div></div>
+<div class="ov" id="qt"><div class="sh"><div class="mb"><h4>Xuất giấy ứng tiền / thanh toán</h4>
+<div class="calc" id="qi" style="margin:0 0 10px"></div>
+<div class="f"><label>Họ và tên người đề nghị</label><input id="qn"></div>
+<div class="f"><label>Ngày ghi trên giấy (ngày xuất file)</label><input id="qd"></div>
+<div class="f"><label>Đăng ký (VNĐ) – lấy từ ô quyết toán của lô</label><input id="qk" type="number" inputmode="numeric"></div>
+<div class="f"><label id="qlL">Thanh lý (VNĐ)</label><input id="ql" type="number" inputmode="numeric"></div>
+<div class="f"><label>Eport (vcb) – công ty đã thanh toán, chỉ liệt kê, không cộng vào tổng</label><input id="qe" type="number" inputmode="numeric"></div>
+<div class="f"><label>Số tiền đã ứng (VNĐ)</label><input id="qu" type="number" inputmode="numeric"></div>
+<div class="f"><label>Ghi chú (nếu có)</label><input id="qg"></div>
+<div class="calc" id="qs"></div></div>
+<div class="ft"><button class="btn" id="qX">Đóng</button><button class="btn p" id="qGo">Tải file Word</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const K='ops_lots_v1',$=s=>document.querySelector(s);
@@ -91,7 +106,7 @@ const S=[['Tiếp nhận',[['cust','Khách hàng','text'],['goods','Mặt hàng'
 ['Thủ tục',[['lane','Phân luồng','seg',OPT.lane],['counter','Mã quầy / Cán bộ tiếp nhận','text'],['clr','Trạng thái thông quan','seg',OPT.clr],['d_clr','Ngày thông quan','date'],['store','Hạn lưu bãi - lưu cont','datetime-local']]],
 ['Xe & Eport',[['cars','Nhà xe theo từng cont (mỗi dòng một cont, cùng thứ tự với ô Số cont)','area'],['plate','Biển số xe / rơ-moóc','text'],['phone','SĐT tài xế','tel'],['eta','Khung giờ dự kiến vào cảng','datetime-local'],['ep','Khai Eport & thanh toán','seg',OPT.ep],['qr','Đã gửi mã/QR/E-EIR cho tài xế','chk'],['mv','Trạng thái cont','seg',OPT.mv]]],
 ['Chi phí',[['adv','Tiền tạm ứng (VNĐ)','number'],['c1','Chi hộ: Eport','number'],['c2','Chi hộ: Nâng hạ','number'],['c3','Chi hộ: Lưu bãi','number'],['c4','Chi hộ: Hạ rỗng','number'],['c5','Chi hộ: Chi phí khác','number'],['','','calc']]],
-['Quyết toán',[['s1','Giấy ứng tiền','chk'],['s2','Hóa đơn Eport','chk'],['s3','Hóa đơn/EIR hạ rỗng','chk'],['s4','Tờ khai thông quan','chk'],['s5','D/O + chứng từ liên quan','chk'],['done_at','Thời điểm hoàn tất giao/hạ cont','datetime-local'],['','','now'],['appr','Số tiền quyết toán với sếp (VNĐ)','number'],['','','calc'],['paid','Đã nhận lại tiền từ sếp','chk'],['qt','Đã làm quyết toán (xong hồ sơ)','chk'],['sub','Đã quyết toán – hoàn thành (nộp Kế toán)','chk'],['note','Ghi chú','area']]]];
+['Quyết toán',[['s1','Giấy ứng tiền','chk'],['s2','Hóa đơn Eport','chk'],['s3','Hóa đơn/EIR hạ rỗng','chk'],['s4','Tờ khai thông quan','chk'],['s5','D/O + chứng từ liên quan','chk'],['done_at','Thời điểm hoàn tất giao/hạ cont','datetime-local'],['','','now'],['appr','Số tiền quyết toán với sếp (VNĐ)','number'],['','','calc'],['paid','Đã nhận lại tiền từ sếp','chk'],['qt','Đã làm quyết toán (xong hồ sơ)','chk'],['sub','Đã quyết toán – hoàn thành (nộp Kế toán)','chk'],['','','xuat'],['note','Ghi chú','area']]]];
 const spent=l=>N(l.c1)+N(l.c2)+N(l.c3)+N(l.c4)+N(l.c5),settle=l=>l.appr!==undefined&&l.appr!==''?N(l.appr):spent(l),diff=l=>N(l.adv)-settle(l);
 const rem=l=>l.done_at&&!l.sub?new Date(l.done_at).getTime()+864e5-Date.now():null;
 const storeRem=l=>l.store&&!l.sub&&!['Giao kho khách','Hạ rỗng xong'].includes(l.mv)?new Date(l.store)-Date.now():null;
@@ -139,6 +154,7 @@ if(t==='seg')return`<div class=f><label>${l}</label><div class=seg>${o.map(x=>`<
 if(t==='chk')return`<label class=chk><input type=checkbox data-k="${k}" ${cur[k]?'checked':''}> ${l}</label>`;
 if(t==='area')return`<div class=f><label>${l}</label><textarea rows=3 data-k="${k}">${esc(v)}</textarea></div>`;
 if(t==='calc'||t==='docs')return`<div class=calc id="${t}"></div>`;
+if(t==='xuat')return`<button type=button class="btn p" id="qtB" style="width:100%;margin-bottom:10px">📄 Xuất giấy quyết toán (Word)</button>`;
 if(t==='now')return`<button type=button class="btn p" id="nowB" style="width:100%;margin-bottom:10px">⏱ Hoàn tất giao/hạ cont = bây giờ</button>`;
 return`<div class=f><label>${l}</label><input data-k="${k}" type="${t}" value="${esc(v)}" ${t==='number'?'inputmode=numeric':''}></div>`};
 function upd(){const c=$('#calc'),d=$('#docs');
@@ -150,6 +166,7 @@ function openM(id){const o=L.find(x=>x.id===id);cur=o?{...o}:{id:'L'+Date.now(),
 $('#mb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.k){cur[b.dataset.k]=cur[b.dataset.k]===b.dataset.v?'':b.dataset.v;rM()}
 else if(b.id==='nowB'){cur.done_at=nowL();rM()}
+else if(b.id==='qtB'){openQT()}
 else if(b.id==='setSt'){cur.stage=tab+1;rM()}});
 $('#mb').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;cur[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;upd()});
 $('#mt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.t;rM()}});
@@ -199,6 +216,40 @@ $('#pCp').onclick=()=>{const bn=$('#bn').value.trim(),B=L.filter(l=>l.batch===bn
 const t=['STT\tKhách hàng\tSố tờ khai\tSố bill\tChi thực tế\tĐược duyệt/khoán',...B.map((l,i)=>[i+1,l.cust,l.tk,l.bl,spent(l),N(l.appr)].join('\t')),['','Tổng','','',B.reduce((s,l)=>s+spent(l),0),B.reduce((s,l)=>s+N(l.appr),0)].join('\t')].join('\n');
 $('#pay').classList.remove('on');copy(t)};
 $('#pX').onclick=()=>$('#pay').classList.remove('on');
+const qtCont=()=>String(cur.conts||'').split(/\n/).map(x=>x.trim()).filter(Boolean);
+const qtCars=()=>String(cur.cars||'').split(/\n/).map(x=>x.trim());
+function qtCount(){const c=qtCont();if(c.length)return c.length;const m=String(cur.slc||'').match(/(\d+)\s*x/i);return m?+m[1]:1}
+const qtNum=id=>{const v=Math.round(N($(id).value));return v>0?v:0};
+function qtData(){
+const cs=qtCont(),ca=qtCars(),car1=String(cur.carrier||'').trim(),hasCa=ca.some(Boolean);
+const xe=i=>hasCa?(ca[i]||''):car1;
+const dong=[],add=(nd,st,tt)=>{if(st>0)dong.push({noi_dung:nd,so_tien:st,tinh_tong:tt})};
+add('Đăng ký',qtNum('#qk'),true);add('Thanh lý',qtNum('#ql'),true);add('Eport (vcb)',qtNum('#qe'),false);
+if(cs.length)cs.forEach((c,i)=>{const x=xe(i);dong.push({noi_dung:'Hạ rỗng ( '+c+(x?' - '+x:'')+' )',so_tien:null})});
+else dong.push({noi_dung:'Hạ rỗng'+(car1?' ( '+car1+' )':''),so_tien:null});
+const slc=String(cur.slc||'').trim().toLowerCase().replace(/\s+/g,'');
+return{ho_ten:$('#qn').value.trim(),ngay:$('#qd').value.trim(),khach:cur.cust||'',hang:cur.goods||'',to_khai:cur.tk||'',so_bill:cur.bl||'',
+so_luong:[slc,cs.join(', ')].filter(Boolean).join(' - '),muc_dich:'Làm hàng',ghi_chu:$('#qg').value.trim(),ung:qtNum('#qu'),dong}}
+function qtSum(){const d=qtData(),tong=d.dong.reduce((s,x)=>s+(x.so_tien&&x.tinh_tong!==false?x.so_tien:0),0),u=d.ung;
+$('#qs').innerHTML='Tổng cộng: <b>'+money(tong)+'</b> đ<br>'+(u>=tong?'Hoàn lại: <b>'+money(u-tong)+'</b> đ':'Ứng thêm: <b>'+money(tong-u)+'</b> đ')+' <span class=mu>(đã ứng '+money(u)+')</span>'}
+function openQT(){
+const n=qtCount(),cs=qtCont(),miss=[];if(!cur.tk)miss.push('số tờ khai');if(!cur.bl)miss.push('số bill');if(!cs.length)miss.push('số cont');if(!cur.appr)miss.push('số quyết toán (Đăng ký)');
+$('#qi').innerHTML='<b>'+esc(cur.cust||'(chưa có khách)')+'</b> · TK '+esc(cur.tk||'–')+' · Bill '+esc(cur.bl||'–')+'<br>'+(cs.length?esc(cs.join(', ')):'Chưa nhập số cont')+(miss.length?'<br><span style="color:var(--wn)">⚠ Chưa có: '+miss.join(', ')+'</span>':'');
+let nm='';try{nm=localStorage.getItem('ops_name')||''}catch(e){}
+const d=new Date();
+$('#qn').value=nm||'Nguyễn Hạo Nam';$('#qd').value=pad(d.getDate())+'/'+pad(d.getMonth()+1);
+$('#qk').value=cur.appr||'';$('#ql').value=50000*n;$('#qlL').textContent='Thanh lý (VNĐ) – 50.000 × '+n+' cont';
+$('#qe').value=cur.c1||'';$('#qu').value=cur.adv||'';$('#qg').value='';
+qtSum();$('#qt').classList.add('on')}
+['#qk','#ql','#qe','#qu'].forEach(i=>$(i).addEventListener('input',qtSum));
+$('#qX').onclick=()=>$('#qt').classList.remove('on');
+$('#qGo').onclick=async()=>{
+if(typeof JSZip==='undefined'||!window.QT||!window.QT_TPL){toast('Chưa tải được thư viện tạo file Word (cần mạng), thử lại sau');return}
+try{localStorage.setItem('ops_name',$('#qn').value.trim())}catch(e){}
+try{const r=await QT.build(JSZip,DOMParser,XMLSerializer,window.QT_TPL,qtData(),'blob');
+const nm=('Quyet toan - '+(cur.cust||'')+' '+(cur.tk||'')).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.docx';
+const url=URL.createObjectURL(r.file),a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+toast('Đã tạo file Word')}catch(e){toast('Lỗi tạo file: '+(e&&e.message||e))}};
 $('#mon').onchange=e=>{mon=e.target.value;render()};
 function onCloud(snap){
 if(!ready){if(snap.metadata.fromCache)return;

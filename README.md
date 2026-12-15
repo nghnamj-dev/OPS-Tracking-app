@@ -6,6 +6,7 @@
 - `index.html`: toàn bộ giao diện.
 - `api/data.js`: máy chủ đồng bộ (Vercel Function), lưu dữ liệu vào Vercel Blob riêng tư.
 - `package.json`: thư viện `@vercel/blob`.
+- `qt.js`, `qt-template.js`: tạo file Word Giấy ứng tiền / thanh toán từ mẫu Morning Logistics (mẫu nhúng sẵn). Dùng nút "Xuất giấy quyết toán" ở tab Quyết toán trong form của lô.
 
 ## Cài đặt đồng bộ trên Vercel
 1. Project Vercel → **Storage** → tạo **Blob** store, chọn chế độ **Private**, kết nối vào project (biến `BLOB_READ_WRITE_TOKEN` tự thêm).
