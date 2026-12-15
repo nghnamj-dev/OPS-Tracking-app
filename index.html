@@ -77,13 +77,14 @@ h4{margin:10px 0 6px}
 <div class="ov" id="qt"><div class="sh"><div class="mb"><h4>Xuất giấy ứng tiền / thanh toán</h4>
 <div class="calc" id="qi" style="margin:0 0 10px"></div>
 <div class="f"><label>Hóa đơn / chứng từ: tờ khai, D/O, hóa đơn Eport, hóa đơn hạ rỗng</label>
-<div id="qz" style="border:2px dashed var(--bd);border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:var(--cd)">📎 Chạm để chọn ảnh/PDF hoặc chụp ảnh<br><span class="mu">hoặc kéo thả vào đây, hoặc dán (Ctrl+V)</span></div>
+<div id="qz" style="border:2px dashed var(--bd);border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:var(--cd)">📎 (Tùy chọn, cần API key) Chạm để chọn ảnh/PDF hóa đơn<br><span class="mu">hoặc kéo thả, hoặc dán (Ctrl+V). Nếu không dùng, nhập tay ở bên dưới</span></div>
 <input type="file" id="qf" accept="image/*,application/pdf" multiple hidden>
 <div id="qdocs" style="margin-top:8px"></div><div id="qw" style="margin-top:6px"></div></div>
 <div class="f"><label>Họ và tên người đề nghị</label><input id="qn"></div>
 <div class="f"><label>Ngày ghi trên giấy (ngày xuất file)</label><input id="qd"></div>
 <div class="f"><label>Đăng ký (VNĐ) – lấy từ ô quyết toán của lô</label><input id="qk" type="number" inputmode="numeric"></div>
 <div class="f"><label id="qlL">Thanh lý (VNĐ)</label><input id="ql" type="number" inputmode="numeric"></div>
+<div class="f"><label>Nhập tay theo từng cont (không cần đọc tự động)</label><div id="qm"></div></div>
 <div class="f"><label>Eport (vcb) – công ty đã thanh toán, chỉ liệt kê, không cộng vào tổng</label><input id="qe" type="number" inputmode="numeric"></div>
 <div class="f"><label>Số tiền đã ứng (VNĐ)</label><input id="qu" type="number" inputmode="numeric"></div>
 <div class="f"><label>Ghi chú (nếu có)</label><input id="qg"></div>
@@ -224,13 +225,19 @@ const qtCont=()=>String(cur.conts||'').split(/\n/).map(x=>x.trim()).filter(Boole
 const qtCars=()=>String(cur.cars||'').split(/\n/).map(x=>x.trim());
 function qtCount(){const c=qtCont();if(c.length)return c.length;const m=String(cur.slc||'').match(/(\d+)\s*x/i);return m?+m[1]:1}
 const qtNum=id=>{const v=Math.round(N($(id).value));return v>0?v:0};
+const qtHr=i=>{const e=document.querySelector('.qh[data-i="'+i+'"]');return e?Math.max(0,Math.round(N(e.value))):0};
+function qtManual(){
+const cs=qtCont(),ca=qtCars(),rows=cs.length?cs:[''];
+const old={};document.querySelectorAll('#qm input').forEach(e=>{old[e.className+e.dataset.i]=e.value});
+$('#qm').innerHTML=rows.map((c,i)=>'<div class="calc" style="margin:0 0 6px"><b>'+esc(c||'Cont')+'</b>'+(ca[i]?' \u00b7 '+esc(ca[i]):'')+'<div style="display:flex;gap:6px;margin-top:4px"><label style="flex:1;font-size:12px">Eport<input class="qx" data-i="'+i+'" type="number" inputmode="numeric" placeholder="0" style="width:100%"></label><label style="flex:1;font-size:12px">Hạ rỗng<input class="qh" data-i="'+i+'" type="number" inputmode="numeric" placeholder="0" style="width:100%"></label></div></div>').join('');document.querySelectorAll('#qm input').forEach(e=>{const v=old[e.className+e.dataset.i];if(v)e.value=v})}
+function qtEsum(){const a=[...document.querySelectorAll('.qx')].reduce((t,e)=>t+Math.max(0,Math.round(N(e.value))),0);if(a>0)$('#qe').value=a;qtSum()}
 function qtData(){
 const cs=qtCont(),ca=qtCars(),car1=String(cur.carrier||'').trim(),hasCa=ca.some(Boolean);
 const xe=i=>hasCa?(ca[i]||''):car1;
 const dong=[],add=(nd,st,tt)=>{if(st>0)dong.push({noi_dung:nd,so_tien:st,tinh_tong:tt})};
 add('Đăng ký',qtNum('#qk'),true);add('Thanh lý',qtNum('#ql'),true);add('Eport (vcb)',qtNum('#qe'),false);
-if(cs.length)cs.forEach((c,i)=>{const x=xe(i);dong.push({noi_dung:'Hạ rỗng ( '+c+(x?' - '+x:'')+' )',so_tien:null})});
-else dong.push({noi_dung:'Hạ rỗng'+(car1?' ( '+car1+' )':''),so_tien:null});
+if(cs.length)cs.forEach((c,i)=>{const x=xe(i);{const h=qtHr(i);dong.push({noi_dung:'Hạ rỗng ( '+c+(x?' - '+x:'')+' )',so_tien:h>0?h:null,tinh_tong:false})}});
+else{const h=qtHr(0);dong.push({noi_dung:'Hạ rỗng'+(car1?' ( '+car1+' )':''),so_tien:h>0?h:null,tinh_tong:false})}
 const slc=String(cur.slc||'').trim().toLowerCase().replace(/\s+/g,'');
 return{ho_ten:$('#qn').value.trim(),ngay:$('#qd').value.trim(),khach:cur.cust||'',hang:cur.goods||'',to_khai:cur.tk||'',so_bill:cur.bl||'',
 so_luong:[slc,cs.join(', ')].filter(Boolean).join(' - '),muc_dich:'Làm hàng',ghi_chu:$('#qg').value.trim(),ung:qtNum('#qu'),dong}}
@@ -242,7 +249,7 @@ $('#qi').innerHTML='<b>'+esc(cur.cust||'(chưa có khách)')+'</b> \u00b7 TK '+e
 const n=qtCount();$('#qlL').textContent='Thanh lý (VNĐ) \u2013 50.000 \u00d7 '+n+' cont'}
 function openQT(){
 const n=qtCount();let nm='';try{nm=localStorage.getItem('ops_name')||''}catch(e){}
-const d=new Date();qdocs=[];qtList();$('#qw').innerHTML='';qtInfo();
+const d=new Date();qdocs=[];qtList();$('#qw').innerHTML='';qtInfo();qtManual();
 $('#qn').value=nm||'Nguyễn Hạo Nam';$('#qd').value=pad(d.getDate())+'/'+pad(d.getMonth()+1);
 $('#qk').value=cur.appr||'';$('#ql').value=50000*n;
 $('#qe').value=cur.c1||'';$('#qu').value=cur.adv||'';$('#qg').value='';
@@ -299,7 +306,7 @@ const ep=U.filter(r=>r.loai==='hoa_don_eport');
 if(ep.length){const sum=ep.reduce((a,r)=>a+(r.so_tien||0),0);$('#qe').value=sum;cur.c1=sum;if(ep.some(r=>r.so_tien===null))W.push('Có hóa đơn Eport chưa đọc được số tiền')}
 if(U.length&&!U.some(r=>r.loai==='do'))W.push('Chưa có D/O');
 $('#qw').innerHTML=W.length?'<div class=calc style="color:var(--wn)">⚠ '+W.map(esc).join('<br>⚠ ')+'</div>':'';
-qtInfo();qtList();qtSum()}
+qtInfo();qtManual();qtList();qtSum()}
 async function qtAdd(files){const arr=Array.from(files||[]);if(!arr.length)return;
 arr.forEach(f=>qdocs.push({file:f,name:f.name||'Ảnh dán',st:'wait'}));qtList();
 if(qBusy)return;qBusy=true;
@@ -311,6 +318,7 @@ $('#qz').addEventListener('drop',e=>{e.preventDefault();qtAdd(e.dataTransfer&&e.
 document.addEventListener('paste',e=>{if(!$('#qt').classList.contains('on'))return;const fs=Array.from((e.clipboardData&&e.clipboardData.files)||[]);if(fs.length){e.preventDefault();qtAdd(fs)}});
 $('#qdocs').addEventListener('click',e=>{const b=e.target.closest('[data-qx]');if(!b)return;qdocs.splice(+b.dataset.qx,1);qtApply()});
 ['#qk','#ql','#qe','#qu'].forEach(i=>$(i).addEventListener('input',qtSum));
+$('#qm').addEventListener('input',e=>{if(e.target.classList.contains('qx'))qtEsum();else qtSum()});
 $('#qX').onclick=()=>$('#qt').classList.remove('on');
 $('#qGo').onclick=async()=>{
 if(typeof JSZip==='undefined'||!window.QT||!window.QT_TPL){toast('Chưa tải được thư viện tạo file Word (cần mạng), thử lại sau');return}
