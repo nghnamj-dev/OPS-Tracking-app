@@ -86,9 +86,10 @@
         setRun(doc, R(6)[2], d.so_bill);
         setRun(doc, R(7)[0], 'Số lượng: ' + d.so_luong); setRun(doc, R(7)[1], '');
         setRun(doc, R(9)[0], 'Mục đích ứng tiền: ' + (d.muc_dich || 'Làm hàng') + '\t\t\t');
-        if (ung > 0) {
-          setRun(doc, R(10)[0], 'Số tiền: ' + fmt(ung) + '\t');
-          setRun(doc, R(11)[2], ' ' + tienChu(ung) + '\t');
+        var soTien = tong > 0 ? tong : ung;
+        if (soTien > 0) {
+          setRun(doc, R(10)[0], 'Số tiền: ' + fmt(soTien) + '\t');
+          setRun(doc, R(11)[2], ' ' + tienChu(soTien) + '\t');
         }
         if (d.ghi_chu) setRun(doc, R(17)[2], d.ghi_chu + '\t');
 
