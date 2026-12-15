@@ -110,9 +110,9 @@
         var last = kids(rows[22], 'tc'); setCell(doc, last[last.length - 1], fmt(tong));
 
         var hoan = Math.max(ung - tong, 0), them = Math.max(tong - ung, 0);
-        setRun(doc, R(21)[3], ' ' + fmt(ung));
+        setRun(doc, R(21)[3], ung ? ' ' + fmt(ung) : ' ________________');
         setRun(doc, R(22)[3], hoan ? ' ' + fmt(hoan) : ' ________________');
-        setRun(doc, R(23)[4], them ? fmt(them) : '________________');
+        setRun(doc, R(23)[4], (them && ung) ? fmt(them) : '________________');
 
         var ser = new XS().serializeToString(doc).replace(/^\s*<\?xml[^>]*\?>\s*/, '');
         var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + ser;

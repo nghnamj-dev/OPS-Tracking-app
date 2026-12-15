@@ -236,7 +236,7 @@ function qtData(){
 const cs=qtCont(),ca=qtCars(),car1=String(cur.carrier||'').trim(),hasCa=ca.some(Boolean);
 const xe=i=>hasCa?(ca[i]||''):car1;
 const dong=[],add=(nd,st,tt)=>{if(st>0)dong.push({noi_dung:nd,so_tien:st,tinh_tong:tt})};
-add('Đăng ký',qtNum('#qk'),true);add('Thanh lý',qtNum('#ql'),true);add('Eport (vcb)',qtNum('#qe'),false);{const ps=[...document.querySelectorAll('.qx')].map(e=>Math.max(0,Math.round(N(e.value)))).filter(v=>v>0),e=dong[dong.length-1];if(e&&e.noi_dung==='Eport (vcb)'&&ps.length>1&&ps.reduce((a,b)=>a+b,0)===e.so_tien)e.hien=ps.map(v=>money(v)).join(' + ')+' = '+money(e.so_tien)}
+add('Đăng ký',qtNum('#qk'),true);add('Thanh lý',qtNum('#ql'),true);add('Eport (vcb)',qtNum('#qe'),false);
 if(cs.length)cs.forEach((c,i)=>{const x=xe(i);{const h=qtHr(i);dong.push({noi_dung:'Hạ rỗng ( '+c+(x?' - '+x:'')+' )',so_tien:h>0?h:null,tinh_tong:false})}});
 else{const h=qtHr(0);dong.push({noi_dung:'Hạ rỗng'+(car1?' ( '+car1+' )':''),so_tien:h>0?h:null,tinh_tong:false})}
 const slc=String(cur.slc||'').trim().toLowerCase().replace(/\s+/g,'');
@@ -253,7 +253,7 @@ const n=qtCount();let nm='';try{nm=localStorage.getItem('ops_name')||''}catch(e)
 const d=new Date();qdocs=[];qtList();$('#qw').innerHTML='';qtInfo();qtManual();
 $('#qn').value=nm||'Nguyễn Hạo Nam';$('#qd').value=pad(d.getDate())+'/'+pad(d.getMonth()+1);
 $('#qk').value=cur.appr||'';$('#ql').value=50000*n;
-$('#qe').value=cur.c1||'';$('#qu').value=cur.adv||'';$('#qg').value='';
+$('#qe').value=cur.c1||'';$('#qu').value='';$('#qg').value='';
 qtSum();$('#qt').classList.add('on')}
 let qdocs=[],qBusy=false;
 const QLOAI={to_khai:'Tờ khai',do:'D/O',hoa_don_eport:'Hóa đơn Eport',hoa_don_ha_rong:'Hóa đơn hạ rỗng',giay_ung_tien:'Giấy ứng tiền',khac:'Chứng từ khác'};
