@@ -53,13 +53,71 @@ input,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px soli
 .ft{flex-wrap:wrap}.ft .btn{flex:1}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;display:none;z-index:40}
 h4{margin:10px 0 6px}
+
+/* ===== Soft 3D · logistics ===== */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+:root{--bg:#e3e9f1;--cd:#e9eef5;--sf:#dde4ee;--bd:#d2dae6;--tx:#1d2a3d;--mu:#62718a;--pr:#1f7a8c;--ok:#13805e;--wn:#b9770e;--er:#d6402a;--or:#e4572e;--ye:#f2b134;--nv:#243b5a;
+--hi:#ffffff;--lo:#bcc6d6;
+--up:7px 7px 16px var(--lo),-7px -7px 16px var(--hi);--upS:4px 4px 9px var(--lo),-4px -4px 9px var(--hi);--dn:inset 4px 4px 8px var(--lo),inset -4px -4px 8px var(--hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a2231;--cd:#1e2737;--sf:#182030;--bd:#2a3549;--tx:#e6ecf6;--mu:#8fa0ba;--pr:#4cb3c6;--ok:#3ecf9a;--wn:#f0b429;--er:#ff7a68;--hi:#263248;--lo:#0f1520}}
+:root[data-theme="dark"]{--bg:#1a2231;--cd:#1e2737;--sf:#182030;--bd:#2a3549;--tx:#e6ecf6;--mu:#8fa0ba;--pr:#4cb3c6;--ok:#3ecf9a;--wn:#f0b429;--er:#ff7a68;--hi:#263248;--lo:#0f1520}
+body{font-family:"Be Vietnam Pro",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+.mast{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px 26px;margin:2px 0 14px;border-radius:24px;background:linear-gradient(160deg,var(--cd),var(--sf));box-shadow:var(--up);overflow:hidden}
+.mast-iso{width:120px;height:auto;flex:none;filter:drop-shadow(5px 8px 6px rgba(20,35,60,.28))}
+.mast-t{flex:1;min-width:150px}
+.mast h1{margin:0;font-size:24px;letter-spacing:-.01em;font-weight:700;display:block}
+.mast-s{color:var(--mu);font-size:13px;margin-top:2px}
+.mast-b{display:flex;gap:8px}
+.road{position:absolute;left:0;right:0;bottom:0;height:20px;border-top:2px dashed var(--bd);pointer-events:none}
+.mast-truck{position:absolute;bottom:2px;width:64px;height:auto;right:18px;animation:drive 1.3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes drive{from{transform:translateX(-70vw)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.mast-truck{animation:none}}
+.btn{background:var(--cd);border:0;border-radius:14px;box-shadow:var(--upS);transition:box-shadow .15s,transform .15s}
+.btn:active{box-shadow:var(--dn);transform:translateY(1px)}
+.btn.p{background:linear-gradient(145deg,#2896a9,#1a6a7b);color:#fff;box-shadow:5px 5px 11px var(--lo),-3px -3px 8px var(--hi),inset 1px 1px 2px rgba(255,255,255,.35)}
+.btn.d{color:var(--er)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.kpis{gap:14px;margin-bottom:16px}
+.kpi{position:relative;background:var(--cd);border:0;border-radius:18px;box-shadow:var(--up);padding:20px 14px 12px;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--or);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 7px);box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.kpi:nth-child(4n+2)::before{background-color:var(--pr)}.kpi:nth-child(4n+3)::before{background-color:var(--ye)}.kpi:nth-child(4n+4)::before{background-color:var(--nv)}
+.kpi::after{content:"";position:absolute;right:10px;bottom:9px;width:26px;height:16px;border-radius:3px;border:2px solid var(--bd);opacity:.8;background:repeating-linear-gradient(90deg,var(--bd) 0 2px,transparent 2px 5px)}
+.kpi b{font-size:24px;font-weight:700}
+input,textarea,select{background:var(--cd);border:0;border-radius:14px;box-shadow:var(--dn)}
+.chip{border:0;background:var(--cd);box-shadow:var(--upS);border-radius:22px;padding:7px 14px}
+.chip.on{background:linear-gradient(145deg,#2896a9,#1a6a7b);color:#fff;box-shadow:var(--dn)}
+.list{background:var(--cd);border-radius:22px;box-shadow:var(--up);padding:8px;border-top:3px dashed var(--bd)}
+table{background:transparent;border-collapse:separate;border-spacing:0 6px}
+th,td{border:0;border-bottom:1px solid var(--bd)}
+th{background:var(--sf);position:sticky;top:0;box-shadow:inset 0 -3px 0 var(--bd)}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+tr.r td{background:var(--cd);border-bottom:0}
+tr.r td:first-child{border-radius:12px 0 0 12px}tr.r td:last-child{border-radius:0 12px 12px 0}
+tr.r:hover td{background:var(--sf)}
+tr.Xanh td:first-child{border-left:6px solid var(--ok)}tr.Vàng td:first-child{border-left:6px solid var(--wn)}tr.Đỏ td:first-child{border-left:6px solid var(--er)}
+.card{border:0;border-left:6px solid var(--bd);border-radius:18px;box-shadow:var(--up)}
+.b{border-radius:12px;box-shadow:var(--upS);border:0}
+.steps i{height:7px;border-radius:4px;box-shadow:var(--dn);background:var(--sf)}.steps i.on{background:var(--pr);box-shadow:none}
+.fab{background:linear-gradient(145deg,#ee6a3f,#c9441b);box-shadow:8px 8px 18px var(--lo),-4px -4px 12px var(--hi),inset 2px 2px 3px rgba(255,255,255,.35);border-radius:20px}
+.fab:active{box-shadow:var(--dn)}
+.ov{background:rgba(20,30,48,.45);backdrop-filter:blur(3px)}
+.sh{background:var(--bg);border-radius:26px 26px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media(min-width:700px){.sh{border-radius:26px}}
+.tabs button{border-radius:14px;background:var(--cd);box-shadow:var(--upS);margin-bottom:6px}
+.tabs button.on{background:linear-gradient(145deg,#2896a9,#1a6a7b);box-shadow:var(--dn);color:#fff}
+.seg button{border:0;background:var(--cd);box-shadow:var(--upS);border-radius:14px}
+.seg button.on{background:linear-gradient(145deg,#2896a9,#1a6a7b);color:#fff;box-shadow:var(--dn)}
+.chk,.calc{border:0;border-radius:16px;box-shadow:var(--upS);background:var(--cd)}
+.ft{border-top:2px dashed var(--bd)}
+.toast{border-radius:16px;box-shadow:var(--up)}
+@media(max-width:560px){.kpi{padding:18px 12px 10px}.kpis{gap:10px}.mast-iso{width:88px}.mast h1{font-size:20px}.mast-b{width:100%}.mast-b .btn{flex:1}}
 </style>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script async src="qt.js"></script>
 <script async src="qt-template.js"></script>
 </head><body>
 <div class="wrap">
-<h1>📦 OPS Tracker <span style="display:flex;gap:6px"><button class="btn" id="bImp">Nhập Excel</button><button class="btn" id="bBak">Sao lưu</button></span></h1>
+<header class="mast"><svg class="mast-iso" viewBox="-23 -48 118 115" aria-hidden="true"><polygon points="42.9,11.0 72.4,28.0 72.4,6.0 42.9,-11.0" fill="#243b5a"/><polygon points="91.4,17.0 72.4,28.0 72.4,6.0 91.4,-5.0" fill="#16253c"/><polygon points="62.0,-22.0 91.4,-5.0 72.4,6.0 42.9,-11.0" fill="#3d5a82"/><line x1="46.2" y1="10.9" x2="46.2" y2="-7.1" stroke="#000" stroke-opacity=".16"/><line x1="49.5" y1="12.8" x2="49.5" y2="-5.2" stroke="#000" stroke-opacity=".16"/><line x1="52.8" y1="14.7" x2="52.8" y2="-3.3" stroke="#000" stroke-opacity=".16"/><line x1="56.0" y1="16.6" x2="56.0" y2="-1.4" stroke="#000" stroke-opacity=".16"/><line x1="59.3" y1="18.4" x2="59.3" y2="0.4" stroke="#000" stroke-opacity=".16"/><line x1="62.6" y1="20.3" x2="62.6" y2="2.3" stroke="#000" stroke-opacity=".16"/><line x1="65.8" y1="22.2" x2="65.8" y2="4.2" stroke="#000" stroke-opacity=".16"/><line x1="69.1" y1="24.1" x2="69.1" y2="6.1" stroke="#000" stroke-opacity=".16"/><line x1="81.9" y1="21.5" x2="81.9" y2="1.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><polygon points="-19.1,11.0 29.4,39.0 29.4,17.0 -19.1,-11.0" fill="#1f7a8c"/><polygon points="48.5,28.0 29.4,39.0 29.4,17.0 48.5,6.0" fill="#155a68"/><polygon points="0.0,-22.0 48.5,6.0 29.4,17.0 -19.1,-11.0" fill="#3a9bad"/><line x1="-13.7" y1="12.1" x2="-13.7" y2="-5.9" stroke="#000" stroke-opacity=".16"/><line x1="-8.3" y1="15.2" x2="-8.3" y2="-2.8" stroke="#000" stroke-opacity=".16"/><line x1="-2.9" y1="18.3" x2="-2.9" y2="0.3" stroke="#000" stroke-opacity=".16"/><line x1="2.5" y1="21.4" x2="2.5" y2="3.4" stroke="#000" stroke-opacity=".16"/><line x1="7.9" y1="24.6" x2="7.9" y2="6.6" stroke="#000" stroke-opacity=".16"/><line x1="13.3" y1="27.7" x2="13.3" y2="9.7" stroke="#000" stroke-opacity=".16"/><line x1="18.7" y1="30.8" x2="18.7" y2="12.8" stroke="#000" stroke-opacity=".16"/><line x1="24.1" y1="33.9" x2="24.1" y2="15.9" stroke="#000" stroke-opacity=".16"/><line x1="39.0" y1="32.5" x2="39.0" y2="12.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><polygon points="-19.1,-11.0 29.4,17.0 29.4,-5.0 -19.1,-33.0" fill="#f2b134"/><polygon points="48.5,6.0 29.4,17.0 29.4,-5.0 48.5,-16.0" fill="#c98b14"/><polygon points="0.0,-44.0 48.5,-16.0 29.4,-5.0 -19.1,-33.0" fill="#ffc95c"/><line x1="-13.7" y1="-9.9" x2="-13.7" y2="-27.9" stroke="#000" stroke-opacity=".16"/><line x1="-8.3" y1="-6.8" x2="-8.3" y2="-24.8" stroke="#000" stroke-opacity=".16"/><line x1="-2.9" y1="-3.7" x2="-2.9" y2="-21.7" stroke="#000" stroke-opacity=".16"/><line x1="2.5" y1="-0.6" x2="2.5" y2="-18.6" stroke="#000" stroke-opacity=".16"/><line x1="7.9" y1="2.6" x2="7.9" y2="-15.4" stroke="#000" stroke-opacity=".16"/><line x1="13.3" y1="5.7" x2="13.3" y2="-12.3" stroke="#000" stroke-opacity=".16"/><line x1="18.7" y1="8.8" x2="18.7" y2="-9.2" stroke="#000" stroke-opacity=".16"/><line x1="24.1" y1="11.9" x2="24.1" y2="-6.1" stroke="#000" stroke-opacity=".16"/><line x1="39.0" y1="10.5" x2="39.0" y2="-9.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><polygon points="-19.1,35.0 29.4,63.0 29.4,41.0 -19.1,13.0" fill="#e4572e"/><polygon points="48.5,52.0 29.4,63.0 29.4,41.0 48.5,30.0" fill="#b93f1d"/><polygon points="0.0,2.0 48.5,30.0 29.4,41.0 -19.1,13.0" fill="#f27a54"/><line x1="-13.7" y1="36.1" x2="-13.7" y2="18.1" stroke="#000" stroke-opacity=".16"/><line x1="-8.3" y1="39.2" x2="-8.3" y2="21.2" stroke="#000" stroke-opacity=".16"/><line x1="-2.9" y1="42.3" x2="-2.9" y2="24.3" stroke="#000" stroke-opacity=".16"/><line x1="2.5" y1="45.4" x2="2.5" y2="27.4" stroke="#000" stroke-opacity=".16"/><line x1="7.9" y1="48.6" x2="7.9" y2="30.6" stroke="#000" stroke-opacity=".16"/><line x1="13.3" y1="51.7" x2="13.3" y2="33.7" stroke="#000" stroke-opacity=".16"/><line x1="18.7" y1="54.8" x2="18.7" y2="36.8" stroke="#000" stroke-opacity=".16"/><line x1="24.1" y1="57.9" x2="24.1" y2="39.9" stroke="#000" stroke-opacity=".16"/><line x1="39.0" y1="56.5" x2="39.0" y2="36.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/></svg><div class="mast-t"><h1>OPS Tracker</h1><div class="mast-s">Morning Logistics · theo dõi lô hàng</div></div><span class="mast-b"><button class="btn" id="bImp">Nhập Excel</button><button class="btn" id="bBak">Sao lưu</button></span><div class="road"><svg class="mast-truck" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="8" width="70" height="20" rx="3" fill="#e4572e"/><g stroke="#000" stroke-opacity=".18"><path d="M12 9v18M22 9v18M32 9v18M42 9v18M52 9v18M62 9v18"/></g><path d="M76 14h18l8 9v5H76z" fill="#243b5a"/><path d="M80 16h11l5 6H80z" fill="#9fd3e0"/><rect x="72" y="26" width="34" height="3" fill="#16253c"/><circle cx="22" cy="31" r="5.5" fill="#16253c"/><circle cx="34" cy="31" r="5.5" fill="#16253c"/><circle cx="92" cy="31" r="5.5" fill="#16253c"/><circle cx="22" cy="31" r="2" fill="#c9d3e3"/><circle cx="34" cy="31" r="2" fill="#c9d3e3"/><circle cx="92" cy="31" r="2" fill="#c9d3e3"/></svg></div></header>
 <div class="mu" id="sy" style="margin:-4px 0 8px"></div><div class="kpis" id="kpis"></div>
 <div style="display:flex;gap:8px"><select id="mon"></select><input id="q" placeholder="Tìm khách hàng, tờ khai, B/L, số cont…"></div>
 <div class="chips" id="chips" style="display:none"></div>
