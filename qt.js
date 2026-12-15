@@ -103,7 +103,7 @@
           if (i < dong.length) {
             setCell(doc, tcs[1], dong[i].noi_dung);
             var st = dong[i].so_tien;
-            setCell(doc, tcs[2], (st === null || st === undefined || st === '') ? '' : fmt(st));
+            setCell(doc, tcs[2], dong[i].hien ? String(dong[i].hien) : ((st === null || st === undefined || st === '') ? '' : fmt(st)));
           } else { setCell(doc, tcs[1], ''); setCell(doc, tcs[2], ''); }
         }
         var last = kids(rows[22], 'tc'); setCell(doc, last[last.length - 1], fmt(tong));
