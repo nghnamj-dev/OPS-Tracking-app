@@ -15,3 +15,14 @@
 4. Mở app, nhập mật khẩu một lần trên mỗi thiết bị.
 
 Khi mở trong Claude (claude.ai), app dùng cơ sở dữ liệu của Claude thay cho `api/data.js`.
+
+## Đọc hóa đơn tự động (tùy chọn)
+
+Trong hộp thoại "Xuất giấy quyết toán" có ô thả/dán/chụp hóa đơn (tờ khai, D/O, hóa đơn Eport, hóa đơn hạ rỗng). App gửi file tới `api/read-doc.js`, hàm này gọi Anthropic API để đọc.
+
+Cài đặt trên Vercel (Settings → Environment Variables, Production, đánh dấu Sensitive):
+
+- `ANTHROPIC_API_KEY`: tạo tại console.anthropic.com (tính phí theo lượng dùng, tách biệt với gói claude.ai). Sau khi thêm thì Redeploy.
+- Tùy chọn: `ANTHROPIC_MODEL`, `ANTHROPIC_VERSION`.
+
+Giới hạn: mỗi file tối đa khoảng 3MB (ảnh tự thu nhỏ), cần nhập mật khẩu `OPS_PASSWORD` trên thiết bị, chỉ chạy trên bản Vercel.

@@ -76,6 +76,10 @@ h4{margin:10px 0 6px}
 <div class="ov" id="pay"><div class="sh"><div class="mb"><h4>Gom lô theo đợt thanh toán</h4><div class=f><label>Tên đợt</label><input id="bn" placeholder="vd 12-A"></div><div id="pl"></div><div class="calc" id="pt"></div></div><div class="ft"><button class="btn" id="pAs">Gán vào đợt</button><button class="btn" id="pCp">Sao chép bảng đợt</button><button class="btn" id="pX">Đóng</button></div></div></div>
 <div class="ov" id="qt"><div class="sh"><div class="mb"><h4>Xuất giấy ứng tiền / thanh toán</h4>
 <div class="calc" id="qi" style="margin:0 0 10px"></div>
+<div class="f"><label>Hóa đơn / chứng từ: tờ khai, D/O, hóa đơn Eport, hóa đơn hạ rỗng</label>
+<div id="qz" style="border:2px dashed var(--bd);border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:var(--cd)">📎 Chạm để chọn ảnh/PDF hoặc chụp ảnh<br><span class="mu">hoặc kéo thả vào đây, hoặc dán (Ctrl+V)</span></div>
+<input type="file" id="qf" accept="image/*,application/pdf" multiple hidden>
+<div id="qdocs" style="margin-top:8px"></div><div id="qw" style="margin-top:6px"></div></div>
 <div class="f"><label>Họ và tên người đề nghị</label><input id="qn"></div>
 <div class="f"><label>Ngày ghi trên giấy (ngày xuất file)</label><input id="qd"></div>
 <div class="f"><label>Đăng ký (VNĐ) – lấy từ ô quyết toán của lô</label><input id="qk" type="number" inputmode="numeric"></div>
@@ -232,15 +236,80 @@ return{ho_ten:$('#qn').value.trim(),ngay:$('#qd').value.trim(),khach:cur.cust||'
 so_luong:[slc,cs.join(', ')].filter(Boolean).join(' - '),muc_dich:'Làm hàng',ghi_chu:$('#qg').value.trim(),ung:qtNum('#qu'),dong}}
 function qtSum(){const d=qtData(),tong=d.dong.reduce((s,x)=>s+(x.so_tien&&x.tinh_tong!==false?x.so_tien:0),0),u=d.ung;
 $('#qs').innerHTML='Tổng cộng: <b>'+money(tong)+'</b> đ<br>'+(u>=tong?'Hoàn lại: <b>'+money(u-tong)+'</b> đ':'Ứng thêm: <b>'+money(tong-u)+'</b> đ')+' <span class=mu>(đã ứng '+money(u)+')</span>'}
+function qtInfo(){
+const cs=qtCont(),miss=[];if(!cur.tk)miss.push('số tờ khai');if(!cur.bl)miss.push('số bill');if(!cs.length)miss.push('số cont');if(!cur.appr)miss.push('số quyết toán (Đăng ký)');
+$('#qi').innerHTML='<b>'+esc(cur.cust||'(chưa có khách)')+'</b> \u00b7 TK '+esc(cur.tk||'\u2013')+' \u00b7 Bill '+esc(cur.bl||'\u2013')+'<br>'+(cs.length?esc(cs.join(', ')):'Chưa nhập số cont')+(miss.length?'<br><span style="color:var(--wn)">\u26a0 Chưa có: '+miss.join(', ')+'</span>':'');
+const n=qtCount();$('#qlL').textContent='Thanh lý (VNĐ) \u2013 50.000 \u00d7 '+n+' cont'}
 function openQT(){
-const n=qtCount(),cs=qtCont(),miss=[];if(!cur.tk)miss.push('số tờ khai');if(!cur.bl)miss.push('số bill');if(!cs.length)miss.push('số cont');if(!cur.appr)miss.push('số quyết toán (Đăng ký)');
-$('#qi').innerHTML='<b>'+esc(cur.cust||'(chưa có khách)')+'</b> · TK '+esc(cur.tk||'–')+' · Bill '+esc(cur.bl||'–')+'<br>'+(cs.length?esc(cs.join(', ')):'Chưa nhập số cont')+(miss.length?'<br><span style="color:var(--wn)">⚠ Chưa có: '+miss.join(', ')+'</span>':'');
-let nm='';try{nm=localStorage.getItem('ops_name')||''}catch(e){}
-const d=new Date();
+const n=qtCount();let nm='';try{nm=localStorage.getItem('ops_name')||''}catch(e){}
+const d=new Date();qdocs=[];qtList();$('#qw').innerHTML='';qtInfo();
 $('#qn').value=nm||'Nguyễn Hạo Nam';$('#qd').value=pad(d.getDate())+'/'+pad(d.getMonth()+1);
-$('#qk').value=cur.appr||'';$('#ql').value=50000*n;$('#qlL').textContent='Thanh lý (VNĐ) – 50.000 × '+n+' cont';
+$('#qk').value=cur.appr||'';$('#ql').value=50000*n;
 $('#qe').value=cur.c1||'';$('#qu').value=cur.adv||'';$('#qg').value='';
 qtSum();$('#qt').classList.add('on')}
+let qdocs=[],qBusy=false;
+const QLOAI={to_khai:'Tờ khai',do:'D/O',hoa_don_eport:'Hóa đơn Eport',hoa_don_ha_rong:'Hóa đơn hạ rỗng',giay_ung_tien:'Giấy ứng tiền',khac:'Chứng từ khác'};
+const qtNorm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function qtShot(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.85).split(',')[1])};
+im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Không đọc được ảnh (định dạng không hỗ trợ)'))};im.src=u})}
+function qtB64(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error('Không đọc được file'));r.readAsDataURL(f)})}
+async function qtRead(it){
+try{let mime=it.file.type,data;
+if(mime==='application/pdf'){if(it.file.size>3.2*1024*1024)throw new Error('PDF lớn hơn 3 MB, hãy chụp ảnh hoặc nén nhỏ lại');data=await qtB64(it.file)}
+else if(/^image\//.test(mime)){mime='image/jpeg';data=await qtShot(it.file)}
+else throw new Error('Chỉ nhận ảnh hoặc PDF');
+let key='';try{key=localStorage.getItem('ops_key')||''}catch(e){}
+if(!key){key=prompt('Nhập mật khẩu ứng dụng:')||'';if(!key)throw new Error('Chưa nhập mật khẩu');try{localStorage.setItem('ops_key',key)}catch(e){}}
+const r=await fetch('/api/read-doc',{method:'POST',headers:{'content-type':'application/json','x-ops-key':key},body:JSON.stringify({mime,data})});
+const j=await r.json().catch(()=>({}));
+if(r.status===401){try{localStorage.removeItem('ops_key')}catch(e){}throw new Error('Sai mật khẩu, thử lại')}
+if(r.status===404)throw new Error('Tính năng đọc hóa đơn chỉ chạy trên app Vercel');
+if(!r.ok)throw new Error(j.message||('Lỗi máy chủ ('+r.status+')'));
+it.res=j;it.st='ok'}catch(e){it.st='err';it.err=e.message||String(e)}}
+function qtList(){$('#qdocs').innerHTML=qdocs.map((d,i)=>{const r=d.res;let t;
+if(d.st==='wait'||d.st==='run')t='⏳ '+(d.st==='run'?'Đang đọc…':'Chờ đọc');
+else if(d.st==='err')t='<span style="color:var(--er)">❌ '+esc(d.err)+'</span>';
+else{const bits=[r.so_to_khai&&'TK '+r.so_to_khai,r.so_bill&&'Bill '+r.so_bill,r.so_cont&&r.so_cont.length&&r.so_cont.join(', '),r.so_tien!==null&&r.so_tien!==undefined&&money(r.so_tien)+' đ',r.nguoi_ban].filter(Boolean);
+t='✅ <b>'+esc(QLOAI[r.loai]||'Chứng từ')+'</b> · '+esc(bits.join(' · '))+(d.dup?' <span class=mu>(trùng, không cộng thêm)</span>':'')+(r.ghi_chu?'<br><span style="color:var(--wn)">⚠ '+esc(r.ghi_chu)+'</span>':'')}
+return'<div class=chk style="align-items:flex-start"><div style="flex:1;min-width:0"><span class=mu>'+esc(d.name)+'</span><br>'+t+'</div><button type=button class=btn data-qx="'+i+'" style="min-height:34px;padding:2px 10px" aria-label="Bỏ chứng từ">✕</button></div>'}).join('')}
+function qtApply(){
+const seen=new Set(),U=[];
+qdocs.filter(d=>d.st==='ok'&&d.res).forEach(d=>{const r=d.res,k=[r.loai,(r.so_cont||[]).slice().sort().join(','),r.so_tien,r.so_to_khai,r.so_bill,r.nguoi_ban].join('|');d.dup=seen.has(k);seen.add(k);if(!d.dup)U.push(r)});
+const W=[],first=f=>{for(const r of U){const v=f(r);if(v)return v}return''};
+const tk=first(r=>r.loai==='to_khai'&&r.so_to_khai)||first(r=>r.so_to_khai);
+const bl=first(r=>r.loai==='do'&&r.so_bill)||first(r=>r.so_bill);
+let cs=[];U.filter(r=>r.loai==='do').forEach(r=>r.so_cont.forEach(c=>{if(!cs.includes(c))cs.push(c)}));
+if(!cs.length)U.filter(r=>r.loai==='to_khai').forEach(r=>r.so_cont.forEach(c=>{if(!cs.includes(c))cs.push(c)}));
+if(!cs.length)U.forEach(r=>r.so_cont.forEach(c=>{if(!cs.includes(c))cs.push(c)}));
+if(tk){if(!cur.tk)cur.tk=tk;else if(String(cur.tk).replace(/\D/g,'')!==tk)W.push('Số tờ khai trên chứng từ ('+tk+') khác số trong lô ('+cur.tk+')')}
+if(bl){if(!cur.bl)cur.bl=bl;else if(qtNorm(cur.bl)!==qtNorm(bl))W.push('Số bill trên chứng từ ('+bl+') khác số trong lô ('+cur.bl+')')}
+if(cs.length){const have=qtCont().map(qtNorm);if(!have.length)cur.conts=cs.join('\n');else{const m=cs.filter(c=>!have.includes(c));if(m.length)W.push('Cont trên chứng từ chưa có trong lô: '+m.join(', '))}}
+const slc=first(r=>(r.loai==='do'||r.loai==='to_khai')&&r.quy_cach_cont);if(slc&&!cur.slc)cur.slc=slc;
+const hg=first(r=>r.loai==='to_khai'&&r.ten_hang);if(hg&&!cur.goods)cur.goods=hg;
+const nd=first(r=>r.loai==='to_khai'&&r.ngay_to_khai);if(nd&&!cur.tkdate)cur.tkdate=nd;
+const have2=qtCont().map(qtNorm);U.forEach(r=>r.so_cont.forEach(c=>{if(have2.length&&!have2.includes(c)&&!cs.includes(c))W.push('Cont '+c+' (trên '+(QLOAI[r.loai]||'chứng từ')+') không thuộc lô này')}));
+const hr=U.filter(r=>r.loai==='hoa_don_ha_rong');
+if(hr.length){const cl=qtCont(),cars=qtCars();while(cars.length<cl.length)cars.push('');let ch=false;
+hr.forEach(r=>r.so_cont.forEach(c=>{const ix=cl.map(qtNorm).indexOf(c);if(ix>=0&&r.nguoi_ban&&!cars[ix]){cars[ix]=r.nguoi_ban;ch=true}}));
+if(ch)cur.cars=cars.join('\n');
+cl.forEach((c,ix)=>{if(!hr.some(r=>r.so_cont.includes(qtNorm(c))))W.push('Chưa có hóa đơn hạ rỗng của cont '+c)})}
+const ep=U.filter(r=>r.loai==='hoa_don_eport');
+if(ep.length){const sum=ep.reduce((a,r)=>a+(r.so_tien||0),0);$('#qe').value=sum;cur.c1=sum;if(ep.some(r=>r.so_tien===null))W.push('Có hóa đơn Eport chưa đọc được số tiền')}
+if(U.length&&!U.some(r=>r.loai==='do'))W.push('Chưa có D/O');
+$('#qw').innerHTML=W.length?'<div class=calc style="color:var(--wn)">⚠ '+W.map(esc).join('<br>⚠ ')+'</div>':'';
+qtInfo();qtList();qtSum()}
+async function qtAdd(files){const arr=Array.from(files||[]);if(!arr.length)return;
+arr.forEach(f=>qdocs.push({file:f,name:f.name||'Ảnh dán',st:'wait'}));qtList();
+if(qBusy)return;qBusy=true;
+try{for(let i=0;i<qdocs.length;i++){const it=qdocs[i];if(it.st!=='wait')continue;it.st='run';qtList();await qtRead(it);qtApply()}}finally{qBusy=false;qtList()}}
+$('#qz').onclick=()=>$('#qf').click();
+$('#qf').onchange=e=>{qtAdd(e.target.files);e.target.value=''};
+['dragover','dragenter'].forEach(ev=>$('#qz').addEventListener(ev,e=>{e.preventDefault()}));
+$('#qz').addEventListener('drop',e=>{e.preventDefault();qtAdd(e.dataTransfer&&e.dataTransfer.files)});
+document.addEventListener('paste',e=>{if(!$('#qt').classList.contains('on'))return;const fs=Array.from((e.clipboardData&&e.clipboardData.files)||[]);if(fs.length){e.preventDefault();qtAdd(fs)}});
+$('#qdocs').addEventListener('click',e=>{const b=e.target.closest('[data-qx]');if(!b)return;qdocs.splice(+b.dataset.qx,1);qtApply()});
 ['#qk','#ql','#qe','#qu'].forEach(i=>$(i).addEventListener('input',qtSum));
 $('#qX').onclick=()=>$('#qt').classList.remove('on');
 $('#qGo').onclick=async()=>{

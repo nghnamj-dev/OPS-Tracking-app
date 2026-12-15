@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/read-doc.js": { "maxDuration": 60 }
+  }
+}
