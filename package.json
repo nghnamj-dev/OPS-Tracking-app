@@ -1,0 +1,7 @@
+{
+  "name": "ops-tracking-app",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}

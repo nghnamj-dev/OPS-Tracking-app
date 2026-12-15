@@ -81,7 +81,7 @@ const setSy=t=>{const e=document.getElementById('sy');if(e)e.textContent=t};
 function push(){if(!col||!ready)return;const cur={};L.forEach(l=>{cur[l.id]=sj(l)});
 Object.keys(cur).forEach(id=>{if(synced[id]!==cur[id]){const s=cur[id];synced[id]=s;sq=sq.then(()=>col.doc(id).set(JSON.parse(s))).then(()=>setSy('☁ Đã đồng bộ'),()=>{if(synced[id]===s)delete synced[id];setSy('⚠ Chưa đồng bộ được, sẽ thử lại ở lần lưu sau')})}});
 Object.keys(synced).forEach(id=>{if(!(id in cur)){delete synced[id];sq=sq.then(()=>col.doc(id).delete()).then(()=>{},()=>{})}})}
-const persist=()=>{saveLocal();push()};
+const persist=()=>{saveLocal();push();apiKick()};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=x=>+x||0,money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n));
 const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -215,7 +215,7 @@ if(i>=0){if(sj(L[i])!==synced[id])return;if(sj(L[i])===sj(data))return;L[i]=data
 synced[id]=sj(data);ch=true});
 if(ch){saveLocal();render();setSy('☁ Đã đồng bộ')}}
 async function initSync(){
-const C=window.claude;if(!C||!C.use){setSy('Lưu trên máy này (chưa bật đồng bộ)');return}
+const C=window.claude;if(!C||!C.use){initApi();return}
 setSy('Đang kết nối đồng bộ…');
 const to=setTimeout(()=>{if(!ready)setSy('⚠ Chưa kết nối được đồng bộ, đang dùng dữ liệu lưu trên máy')},10000);
 try{const u=await C.use('user'),d=await C.use('db');const id=u?await u.id():null;
@@ -223,6 +223,37 @@ if(!d||!id){clearTimeout(to);setSy('Lưu trên máy này (hãy mở bằng tài 
 col=d.collection('data/users/'+id);
 col.onSnapshot(onCloud,e=>{clearTimeout(to);setSy('⚠ Lỗi đồng bộ ('+(e&&e.code||'?')+')')})}
 catch(e){clearTimeout(to);setSy('Lưu trên máy này')}}
+let api=false,apiBusy=false,apiAgain=false,apiTimer=0,asy={};
+const AK='ops_key';
+const sjn=o=>{const c={...o};delete c._t;return sj(c)};
+function apiKick(){if(!api)return;clearTimeout(apiTimer);apiTimer=setTimeout(apiSync,700)}
+async function apiSync(){
+if(!api)return;if(apiBusy){apiAgain=true;return}apiBusy=true;
+try{
+let key=null;try{key=localStorage.getItem(AK)}catch(e){}
+if(!key){key=prompt('Nhập mật khẩu ứng dụng (mật khẩu bạn đã đặt trên Vercel):');if(!key){setSy('⚠ Chưa nhập mật khẩu nên chưa đồng bộ. Tải lại trang để nhập.');return}}
+const sent={},up=[],rm=[];
+L.forEach(l=>{const s=sjn(l);sent[l.id]=s;if(asy[l.id]!==s){l._t=Date.now();up.push(l)}});
+Object.keys(asy).forEach(id=>{if(!(id in sent))rm.push(id)});
+const r=await fetch('/api/data',{method:'POST',headers:{'content-type':'application/json','x-ops-key':key},body:JSON.stringify({up,rm})});
+if(r.status===401){try{localStorage.removeItem(AK)}catch(e){}setSy('⚠ Sai mật khẩu, thử lại…');setTimeout(apiSync,300);return}
+if(!r.ok)throw new Error('http '+r.status);
+try{localStorage.setItem(AK,key)}catch(e){}
+const S=await r.json(),cur={};L.forEach(l=>cur[l.id]=l);
+const out=[];
+Object.values(S.lots).forEach(sl=>{const c=cur[sl.id];
+if(c&&sent[sl.id]!==undefined&&sjn(c)!==sent[sl.id])out.push(c);
+else if(!c&&sent[sl.id]!==undefined){}
+else out.push(sl);
+asy[sl.id]=sjn(sl)});
+L.forEach(l=>{if(!(l.id in S.lots)){if(sent[l.id]===undefined)out.push(l);else delete asy[l.id]}});
+L=out;saveLocal();render();
+setSy('☁ Đã đồng bộ lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}));
+}catch(e){setSy('⚠ Chưa đồng bộ được (mất mạng hoặc lỗi máy chủ), sẽ thử lại')}
+finally{apiBusy=false;if(apiAgain){apiAgain=false;apiKick()}}}
+function initApi(){api=true;setSy('Đang kết nối đồng bộ…');apiSync();
+setInterval(()=>{if(!document.hidden)apiSync()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)apiSync()})}
 initSync();
 render();setInterval(render,60000);
 </script></body></html>
