@@ -149,6 +149,28 @@ th:nth-child(2){background:var(--sf)}tr.r td:nth-child(2){background:var(--cd)}t
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}.dg small{display:block;color:var(--mu);font-size:11.5px}
 .tabs{flex-wrap:wrap;overflow:visible;gap:6px}.tabs button{padding:8px 10px;font-size:14px}
 }
+
+.kt{display:none}
+@media(max-width:700px){
+.mast{flex-wrap:wrap;padding:8px 12px 20px;margin-bottom:8px}.mast-iso{width:46px}.mast h1{font-size:18px}.mast-s{display:none}.mast-t{min-width:0}.mast-b{margin-left:auto;width:auto;flex:none}.mast-b .btn{flex:none;padding:6px 10px;min-height:36px;font-size:13px}
+.mast-truck{width:46px}
+#sy{margin:0 0 6px!important;font-size:11.5px}
+.kpis{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.kpis:not(.open) .kpi:not(:nth-child(1)):not(:nth-child(3)):not(:nth-child(7)){display:none}
+.kpi{padding:14px 8px 6px;border-radius:14px}.kpi::before{height:7px}.kpi small{font-size:10.5px;line-height:1.2;min-height:25px}.kpi b{font-size:16px}
+.kt{display:block;width:100%;border:0;background:none;color:var(--pr);font:inherit;font-size:13px;padding:2px 0 8px;cursor:pointer}
+.sr{flex-direction:row}.sr select{flex:0 0 44%;max-width:44%;min-width:0}.sr input{min-width:0}
+}
+@media(max-width:700px){
+.pls.p3{grid-template-columns:repeat(3,1fr);gap:8px}
+.pls.p3 .pl{flex-direction:column;justify-content:center;gap:6px;min-height:68px;padding:8px 4px;text-align:center;font-size:12.5px;line-height:1.2}
+.lc{padding:12px 12px 10px}.crs{margin:8px 0}.cr{padding:7px 10px}.lm{margin:6px 0 0}.lhp{margin-top:8px;padding:6px 10px}
+}
+@media(max-width:700px){
+.mast-b{width:100%;margin-left:0;flex:1 0 100%}.mast-b .btn{flex:1}
+.mast-t{flex:1}.sr select{flex:0 0 50%;max-width:50%}
+.pls.p3 .pl{justify-content:flex-start;padding-top:10px}
+}
 </style>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script async src="qt.js"></script>
@@ -157,6 +179,7 @@ th:nth-child(2){background:var(--sf)}tr.r td:nth-child(2){background:var(--cd)}t
 <div class="wrap">
 <header class="mast"><svg class="mast-iso" viewBox="-23 -48 118 115" aria-hidden="true"><polygon points="42.9,11.0 72.4,28.0 72.4,6.0 42.9,-11.0" fill="#243b5a"/><polygon points="91.4,17.0 72.4,28.0 72.4,6.0 91.4,-5.0" fill="#16253c"/><polygon points="62.0,-22.0 91.4,-5.0 72.4,6.0 42.9,-11.0" fill="#3d5a82"/><line x1="46.2" y1="10.9" x2="46.2" y2="-7.1" stroke="#000" stroke-opacity=".16"/><line x1="49.5" y1="12.8" x2="49.5" y2="-5.2" stroke="#000" stroke-opacity=".16"/><line x1="52.8" y1="14.7" x2="52.8" y2="-3.3" stroke="#000" stroke-opacity=".16"/><line x1="56.0" y1="16.6" x2="56.0" y2="-1.4" stroke="#000" stroke-opacity=".16"/><line x1="59.3" y1="18.4" x2="59.3" y2="0.4" stroke="#000" stroke-opacity=".16"/><line x1="62.6" y1="20.3" x2="62.6" y2="2.3" stroke="#000" stroke-opacity=".16"/><line x1="65.8" y1="22.2" x2="65.8" y2="4.2" stroke="#000" stroke-opacity=".16"/><line x1="69.1" y1="24.1" x2="69.1" y2="6.1" stroke="#000" stroke-opacity=".16"/><line x1="81.9" y1="21.5" x2="81.9" y2="1.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><polygon points="-19.1,11.0 29.4,39.0 29.4,17.0 -19.1,-11.0" fill="#1f7a8c"/><polygon points="48.5,28.0 29.4,39.0 29.4,17.0 48.5,6.0" fill="#155a68"/><polygon points="0.0,-22.0 48.5,6.0 29.4,17.0 -19.1,-11.0" fill="#3a9bad"/><line x1="-13.7" y1="12.1" x2="-13.7" y2="-5.9" stroke="#000" stroke-opacity=".16"/><line x1="-8.3" y1="15.2" x2="-8.3" y2="-2.8" stroke="#000" stroke-opacity=".16"/><line x1="-2.9" y1="18.3" x2="-2.9" y2="0.3" stroke="#000" stroke-opacity=".16"/><line x1="2.5" y1="21.4" x2="2.5" y2="3.4" stroke="#000" stroke-opacity=".16"/><line x1="7.9" y1="24.6" x2="7.9" y2="6.6" stroke="#000" stroke-opacity=".16"/><line x1="13.3" y1="27.7" x2="13.3" y2="9.7" stroke="#000" stroke-opacity=".16"/><line x1="18.7" y1="30.8" x2="18.7" y2="12.8" stroke="#000" stroke-opacity=".16"/><line x1="24.1" y1="33.9" x2="24.1" y2="15.9" stroke="#000" stroke-opacity=".16"/><line x1="39.0" y1="32.5" x2="39.0" y2="12.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><polygon points="-19.1,-11.0 29.4,17.0 29.4,-5.0 -19.1,-33.0" fill="#f2b134"/><polygon points="48.5,6.0 29.4,17.0 29.4,-5.0 48.5,-16.0" fill="#c98b14"/><polygon points="0.0,-44.0 48.5,-16.0 29.4,-5.0 -19.1,-33.0" fill="#ffc95c"/><line x1="-13.7" y1="-9.9" x2="-13.7" y2="-27.9" stroke="#000" stroke-opacity=".16"/><line x1="-8.3" y1="-6.8" x2="-8.3" y2="-24.8" stroke="#000" stroke-opacity=".16"/><line x1="-2.9" y1="-3.7" x2="-2.9" y2="-21.7" stroke="#000" stroke-opacity=".16"/><line x1="2.5" y1="-0.6" x2="2.5" y2="-18.6" stroke="#000" stroke-opacity=".16"/><line x1="7.9" y1="2.6" x2="7.9" y2="-15.4" stroke="#000" stroke-opacity=".16"/><line x1="13.3" y1="5.7" x2="13.3" y2="-12.3" stroke="#000" stroke-opacity=".16"/><line x1="18.7" y1="8.8" x2="18.7" y2="-9.2" stroke="#000" stroke-opacity=".16"/><line x1="24.1" y1="11.9" x2="24.1" y2="-6.1" stroke="#000" stroke-opacity=".16"/><line x1="39.0" y1="10.5" x2="39.0" y2="-9.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><polygon points="-19.1,35.0 29.4,63.0 29.4,41.0 -19.1,13.0" fill="#e4572e"/><polygon points="48.5,52.0 29.4,63.0 29.4,41.0 48.5,30.0" fill="#b93f1d"/><polygon points="0.0,2.0 48.5,30.0 29.4,41.0 -19.1,13.0" fill="#f27a54"/><line x1="-13.7" y1="36.1" x2="-13.7" y2="18.1" stroke="#000" stroke-opacity=".16"/><line x1="-8.3" y1="39.2" x2="-8.3" y2="21.2" stroke="#000" stroke-opacity=".16"/><line x1="-2.9" y1="42.3" x2="-2.9" y2="24.3" stroke="#000" stroke-opacity=".16"/><line x1="2.5" y1="45.4" x2="2.5" y2="27.4" stroke="#000" stroke-opacity=".16"/><line x1="7.9" y1="48.6" x2="7.9" y2="30.6" stroke="#000" stroke-opacity=".16"/><line x1="13.3" y1="51.7" x2="13.3" y2="33.7" stroke="#000" stroke-opacity=".16"/><line x1="18.7" y1="54.8" x2="18.7" y2="36.8" stroke="#000" stroke-opacity=".16"/><line x1="24.1" y1="57.9" x2="24.1" y2="39.9" stroke="#000" stroke-opacity=".16"/><line x1="39.0" y1="56.5" x2="39.0" y2="36.5" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/></svg><div class="mast-t"><h1>OPS Tracker</h1><div class="mast-s">Morning Logistics · theo dõi lô hàng</div></div><span class="mast-b"><button class="btn p" id="bDb">💰 Công nợ</button><button class="btn" id="bImp">Nhập Excel</button><button class="btn" id="bBak">Sao lưu</button></span><div class="road"><svg class="mast-truck" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="8" width="70" height="20" rx="3" fill="#e4572e"/><g stroke="#000" stroke-opacity=".18"><path d="M12 9v18M22 9v18M32 9v18M42 9v18M52 9v18M62 9v18"/></g><path d="M76 14h18l8 9v5H76z" fill="#243b5a"/><path d="M80 16h11l5 6H80z" fill="#9fd3e0"/><rect x="72" y="26" width="34" height="3" fill="#16253c"/><circle cx="22" cy="31" r="5.5" fill="#16253c"/><circle cx="34" cy="31" r="5.5" fill="#16253c"/><circle cx="92" cy="31" r="5.5" fill="#16253c"/><circle cx="22" cy="31" r="2" fill="#c9d3e3"/><circle cx="34" cy="31" r="2" fill="#c9d3e3"/><circle cx="92" cy="31" r="2" fill="#c9d3e3"/></svg></div></header>
 <div class="mu" id="sy" style="margin:-4px 0 8px"></div><div class="kpis" id="kpis"></div>
+<button type="button" class="kt" id="kT">Xem thêm số liệu ▾</button>
 <div class="sr" style="display:flex;gap:8px"><select id="mon"></select><input id="q" placeholder="Tìm khách hàng, tờ khai, B/L, số cont…"></div>
 <div class="chips" id="chips" style="display:none"></div>
 <div class="list" id="list"></div>
@@ -254,7 +277,7 @@ const kv=(t,v)=>v?`<div><small>${t}</small>${esc(v)}</div>`:'';
 return `<div class="lc ${l.lane||''}"><div class=lh data-id='${l.id}'><div><b class=lcn>${esc(l.cust||'(chưa có khách)')}</b>${inc(l)?' ⚠':''}<div class=mu>TK ${esc(l.tk)||'–'} · ${fd(l.tkdate)||'chưa có ngày'}</div></div><span class=lg>${i+1}</span></div>
 <div class=lm>${[l.slc,l.goods].filter(Boolean).map(esc).join(' · ')}</div>${r!==null&&r<6*36e5?`<div class="b ${r<0?'er':'wn'}" style="display:inline-block">⏱ Quyết toán ${fmtR(r)}</div>`:''}
 <div class=crs>${cl}</div>
-<div class=pls>${pill('data-qt',l.id,l.qt,'Đã làm quyết toán')}${pill('data-hd',l.id,l.hdr,'Đã nhận HĐ hạ từ nhà xe')}${pill('data-pd',l.id,l.paid,'Đã nhận lại tiền')}</div>
+<div class="pls p3">${pill('data-qt',l.id,l.qt,'Đã làm quyết toán')}${pill('data-hd',l.id,l.hdr,'Đã nhận HĐ hạ')}${pill('data-pd',l.id,l.paid,'Đã nhận tiền')}</div>
 ${l.helper?`<div class=lhp>🤝 Nộp hồ sơ giúp: <b>${esc(l.helper)}</b></div>`:''}
 <details><summary>Chi tiết khác</summary><div class=pls style="margin:8px 0">${pill('data-cl',l.id,l.clr==='Đã thông quan','Thông quan')}${pill('data-ep',l.id,l.ep==='Đã khai'||l.ep==='Đã thanh toán','Đã khai Eport')}${pill('data-sb',l.id,l.sub,'Hoàn thành (bàn giao KT)')}</div><div class=dg>${kv('Số B/L',l.bl)}${kv('Số kiện',l.kien)}${kv('Cảng đến',l.port)}${kv('Kho nhận hàng',l.kho)}${kv('Nội dung CV',l.job)}${kv('Nhận hồ sơ',fd(l.recv))}${kv('Giao hàng',fd(l.done_at||l.gh))}${kv('Phí Eport',l.c1?money(N(l.c1)):'')}${kv('Tạm ứng',l.adv&&N(l.adv)?money(N(l.adv)):'')}${kv('Quyết toán',l.appr?money(N(l.appr)):'')}${kv('Ghi chú',l.note)}</div><button type=button class=btn data-id='${l.id}' style="width:100%;margin-top:8px">✏️ Mở lô để sửa</button></details></div>`}).join('')+`<div class=mu style="text-align:center">Tổng ${rows.length} lô</div></div>`}
 function render(){rMon();
@@ -526,6 +549,7 @@ if(pre.lot)$('#dbL').value=pre.lot.id;
 if(pre.who!==undefined)$('#dbW').value=pre.who;
 $('#dbDt').value=today();dbDir='out';document.querySelectorAll('#dbDr button').forEach(b=>b.classList.toggle('on',b.dataset.dr===dbDir));
 rDB();$('#db').classList.add('on')}
+$('#kT').onclick=()=>{const o=$('#kpis').classList.toggle('open');$('#kT').textContent=o?'Thu gọn ▴':'Xem thêm số liệu ▾'};
 $('#bDb').onclick=()=>openDB();
 $('#kpis').addEventListener('click',e=>{if(e.target.closest('#kD'))openDB()});
 $('#dbX').onclick=()=>{$('#db').classList.remove('on');render()};
